@@ -1,1 +1,98 @@
-<p>order-tracking works!</p>
+<div class="tracking-page">
+  <h1 class="page-title">🚚 Track Your Order</h1>
+
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <input
+      type="text"
+      [(ngModel)]="searchInput"
+      placeholder="Enter your order number (e.g. ORD-2024-12345)"
+      class="search-input"
+      (keyup.enter)="search()"
+    />
+    <button class="btn btn--primary" (click)="search()">Track</button>
+  </div>
+
+  <div class="alert alert--error" *ngIf="errorMessage">{{ errorMessage }}</div>
+  <div class="loading" *ngIf="loading"><div class="spinner"></div><p>Tracking order...</p></div>
+
+  <div class="tracking-result" *ngIf="order && !loading">
+
+    <!-- Order Header -->
+    <div class="order-header">
+      <div>
+        <h2 class="order-num">{{ order.orderNumber }}</h2>
+        <p class="order-date">Placed on {{ order.createdAt | date:'dd MMMM yyyy, h:mm a' }}</p>
+      </div>
+      <div class="header-right">
+        <div class="total-amount">₹{{ order.totalAmount | number:'1.2-2' }}</div>
+        <div class="estimated-delivery" *ngIf="order.estimatedDelivery && !isCancelled()">
+          Est. Delivery: {{ order.estimatedDelivery | date:'dd MMM yyyy' }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Cancelled Banner -->
+    <div class="cancelled-banner" *ngIf="isCancelled()">
+      ❌ This order has been cancelled.
+    </div>
+
+    <!-- Progress Tracker -->
+    <div class="progress-tracker" *ngIf="!isCancelled()">
+      <div
+        class="step"
+        *ngFor="let step of steps; let i = index"
+        [class.step--completed]="getStepIndex(order.status) >= i"
+        [class.step--active]="order.status === step"
+      >
+        <div class="step-circle">
+          <span *ngIf="getStepIndex(order.status) > i">✓</span>
+          <span *ngIf="getStepIndex(order.status) === i">●</span>
+          <span *ngIf="getStepIndex(order.status) < i">{{ i + 1 }}</span>
+        </div>
+        <div class="step-label">{{ step }}</div>
+        <div class="step-connector" *ngIf="i < steps.length - 1"></div>
+      </div>
+    </div>
+
+    <!-- Status Timeline -->
+    <div class="timeline-section">
+      <h3 class="section-title">Status Timeline</h3>
+      <div class="timeline">
+        <div class="timeline-item" *ngFor="let history of order.statusHistory">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-status">{{ history.status }}</span>
+            <span class="timeline-date">{{ history.changedAt | date:'dd MMM yyyy, h:mm a' }}</span>
+            <p class="timeline-note" *ngIf="history.note">{{ history.note }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Items -->
+    <div class="items-section">
+      <h3 class="section-title">Items in This Order</h3>
+      <div class="item-list">
+        <div class="item-row" *ngFor="let item of order.items">
+          <img
+            [src]="item.imageUrl || '/assets/medicine-placeholder.png'"
+            [alt]="item.medicineName"
+            class="item-image"
+          />
+          <div class="item-info">
+            <div class="item-name">{{ item.medicineName }}</div>
+            <div class="item-qty">Qty: {{ item.quantity }} × ₹{{ item.unitPrice | number:'1.2-2' }}</div>
+          </div>
+          <div class="item-total">₹{{ item.totalPrice | number:'1.2-2' }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delivery Address -->
+    <div class="address-section">
+      <h3 class="section-title">Delivery Address</h3>
+      <p class="address-text">{{ order.shippingAddress }}</p>
+    </div>
+  </div>
+</div>

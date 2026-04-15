@@ -1,1 +1,81 @@
-<p>cart works!</p>
+<div class="cart-page">
+  <div class="cart-header">
+    <h1 class="page-title">
+      <span class="icon">🛒</span> My Cart
+    </h1>
+    <span class="badge" *ngIf="cart.totalItems > 0">{{ cart.totalItems }} items</span>
+  </div>
+
+  <div class="alert alert--error" *ngIf="errorMessage">
+    {{ errorMessage }}
+    <button class="alert__close" (click)="dismissMessages()">✕</button>
+  </div>
+  <div class="alert alert--success" *ngIf="successMessage">
+    {{ successMessage }}
+    <button class="alert__close" (click)="dismissMessages()">✕</button>
+  </div>
+
+  <div class="loading" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Loading your cart...</p>
+  </div>
+
+  <div class="cart-empty" *ngIf="!loading && cart.items.length === 0">
+    <div class="empty-icon">🛒</div>
+    <h3>Your cart is empty</h3>
+    <p>Add medicines to your cart to get started.</p>
+    <button class="btn btn--primary" routerLink="/">Browse Medicines</button>
+  </div>
+
+  <div class="cart-content" *ngIf="!loading && cart.items.length > 0">
+    <div class="cart-items">
+      <div class="cart-item" *ngFor="let item of cart.items">
+        <img
+          class="item-image"
+          [src]="item.imageUrl || '/assets/medicine-placeholder.png'"
+          [alt]="item.medicineName"
+        />
+        <div class="item-details">
+          <h4 class="item-name">{{ item.medicineName }}</h4>
+          <p class="item-price">₹{{ item.unitPrice | number:'1.2-2' }} per unit</p>
+        </div>
+        <div class="item-quantity">
+          <button
+            class="qty-btn"
+            (click)="updateQuantity(item, item.quantity - 1)"
+            [disabled]="item.quantity <= 1"
+          >−</button>
+          <span class="qty-value">{{ item.quantity }}</span>
+          <button class="qty-btn" (click)="updateQuantity(item, item.quantity + 1)">+</button>
+        </div>
+        <div class="item-subtotal">
+          ₹{{ item.subTotal | number:'1.2-2' }}
+        </div>
+        <button class="remove-btn" (click)="removeItem(item.id)" title="Remove item">🗑</button>
+      </div>
+    </div>
+
+    <div class="cart-summary">
+      <h3 class="summary-title">Order Summary</h3>
+      <div class="summary-row">
+        <span>Subtotal ({{ cart.totalItems }} items)</span>
+        <span>₹{{ cart.totalAmount | number:'1.2-2' }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Delivery Fee</span>
+        <span class="free">FREE</span>
+      </div>
+      <div class="summary-divider"></div>
+      <div class="summary-row summary-row--total">
+        <span>Total</span>
+        <span>₹{{ cart.totalAmount | number:'1.2-2' }}</span>
+      </div>
+      <button class="btn btn--primary btn--full" (click)="proceedToCheckout()">
+        Proceed to Checkout →
+      </button>
+      <button class="btn btn--ghost btn--full" (click)="clearCart()">
+        Clear Cart
+      </button>
+    </div>
+  </div>
+</div>

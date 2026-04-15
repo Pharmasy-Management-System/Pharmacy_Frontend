@@ -1,1 +1,68 @@
-<p>order-history works!</p>
+<div class="history-page">
+  <h1 class="page-title">📋 My Orders</h1>
+
+  <div class="alert alert--error" *ngIf="errorMessage">{{ errorMessage }}</div>
+  <div class="loading" *ngIf="loading"><div class="spinner"></div><p>Loading orders...</p></div>
+
+  <div class="empty-state" *ngIf="!loading && orders.length === 0">
+    <div class="empty-icon">📦</div>
+    <h3>No orders yet</h3>
+    <p>Start shopping and your orders will appear here.</p>
+    <button class="btn btn--primary" routerLink="/">Browse Medicines</button>
+  </div>
+
+  <div class="orders-list" *ngIf="!loading && orders.length > 0">
+    <div class="order-card" *ngFor="let order of orders">
+      <div class="order-card__header">
+        <div class="order-meta">
+          <span class="order-number">{{ order.orderNumber }}</span>
+          <span class="order-date">{{ order.createdAt | date:'dd MMM yyyy' }}</span>
+        </div>
+        <span class="status-badge" [ngClass]="statusColors[order.status]">
+          {{ order.status }}
+        </span>
+      </div>
+
+      <div class="order-card__body">
+        <div class="order-info">
+          <div class="info-item">
+            <span class="info-label">Items</span>
+            <span class="info-value">{{ order.itemCount }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Total</span>
+            <span class="info-value">₹{{ order.totalAmount | number:'1.2-2' }}</span>
+          </div>
+          <div class="info-item" *ngIf="order.estimatedDelivery">
+            <span class="info-label">Est. Delivery</span>
+            <span class="info-value">{{ order.estimatedDelivery | date:'dd MMM yyyy' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-card__actions">
+        <button class="btn btn--sm btn--outline" (click)="viewDetail(order.id)">
+          View Details
+        </button>
+        <button class="btn btn--sm btn--outline" (click)="trackOrder(order.orderNumber)">
+          Track
+        </button>
+        <button
+          class="btn btn--sm btn--success"
+          (click)="reorder(order)"
+          *ngIf="order.status === 'Delivered'"
+        >
+          🔄 Reorder
+        </button>
+        <button
+          class="btn btn--sm btn--danger"
+          (click)="cancelOrder(order)"
+          *ngIf="canCancel(order.status)"
+          [disabled]="cancellingId === order.id"
+        >
+          {{ cancellingId === order.id ? 'Cancelling...' : 'Cancel' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

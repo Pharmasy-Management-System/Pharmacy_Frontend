@@ -1,1 +1,107 @@
-<p>checkout works!</p>
+<div class="checkout-page">
+
+  <!-- Success Screen -->
+  <div class="order-success" *ngIf="orderPlaced">
+    <div class="success-animation">✅</div>
+    <h2>Order Placed Successfully!</h2>
+    <p class="order-ref">Order Number: <strong>{{ placedOrderNumber }}</strong></p>
+    <p>A confirmation email has been sent to your registered email address.</p>
+    <div class="success-actions">
+      <button class="btn btn--primary" (click)="trackOrder()">Track Order</button>
+      <button class="btn btn--outline" (click)="viewOrderHistory()">View All Orders</button>
+    </div>
+  </div>
+
+  <!-- Checkout Form -->
+  <div *ngIf="!orderPlaced">
+    <h1 class="page-title">Checkout</h1>
+
+    <div class="alert alert--error" *ngIf="errorMessage">{{ errorMessage }}</div>
+    <div class="loading" *ngIf="loading"><div class="spinner"></div></div>
+
+    <div class="checkout-grid" *ngIf="!loading">
+      <!-- Form Section -->
+      <div class="checkout-form-section">
+        <form [formGroup]="checkoutForm" (ngSubmit)="onSubmit()">
+
+          <div class="form-card">
+            <h3 class="card-title">📦 Delivery Address</h3>
+            <div class="form-group">
+              <label for="address">Full Delivery Address</label>
+              <textarea
+                id="address"
+                formControlName="shippingAddress"
+                rows="4"
+                placeholder="House No, Street, Area, City, State, PIN"
+                [class.is-invalid]="f['shippingAddress'].invalid && f['shippingAddress'].touched"
+              ></textarea>
+              <div class="error-msg" *ngIf="f['shippingAddress'].invalid && f['shippingAddress'].touched">
+                Please enter a valid delivery address (min 10 characters).
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h3 class="card-title">💳 Payment Method</h3>
+            <div class="payment-options">
+              <label
+                class="payment-option"
+                *ngFor="let method of paymentMethods"
+                [class.selected]="f['paymentMethod'].value === method.value"
+              >
+                <input type="radio" formControlName="paymentMethod" [value]="method.value" />
+                <span class="option-icon">{{ method.icon }}</span>
+                <span class="option-label">{{ method.label }}</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h3 class="card-title">📝 Order Notes (Optional)</h3>
+            <div class="form-group">
+              <textarea
+                formControlName="notes"
+                rows="2"
+                placeholder="Any special instructions..."
+              ></textarea>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn--primary btn--full btn--lg"
+            [disabled]="checkoutForm.invalid || submitting"
+          >
+            <span *ngIf="!submitting">Place Order — ₹{{ cart.totalAmount | number:'1.2-2' }}</span>
+            <span *ngIf="submitting">Placing Order...</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Order Summary Sidebar -->
+      <div class="order-summary-card">
+        <h3 class="card-title">🧾 Order Summary</h3>
+        <div class="summary-items">
+          <div class="summary-item" *ngFor="let item of cart.items">
+            <span class="summary-item-name">{{ item.medicineName }} × {{ item.quantity }}</span>
+            <span>₹{{ item.subTotal | number:'1.2-2' }}</span>
+          </div>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span>₹{{ cart.totalAmount | number:'1.2-2' }}</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery</span>
+          <span class="free">FREE</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-row summary-row--total">
+          <span>Total</span>
+          <span>₹{{ cart.totalAmount | number:'1.2-2' }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
