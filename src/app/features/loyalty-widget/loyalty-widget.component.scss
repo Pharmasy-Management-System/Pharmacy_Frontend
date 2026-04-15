@@ -1,0 +1,259 @@
+.loyalty-widget {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.75rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  max-width: 380px;
+  width: 100%;
+}
+
+/* ── Loading ── */
+.widget-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem;
+}
+
+.spinner-sm {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #1E3A5F;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Tier Badge ── */
+.tier-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1.25rem;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+  color: #fff;
+  font-weight: 700;
+
+  .tier-icon {
+    font-size: 1.75rem;
+    line-height: 1;
+  }
+
+  .tier-name {
+    font-size: 1rem;
+    letter-spacing: 0.3px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* ── Points Display ── */
+.points-display {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.balance {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.points-number {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #1E3A5F;
+  line-height: 1;
+}
+
+.points-label {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #9ca3af;
+  font-weight: 600;
+}
+
+.points-value {
+  font-size: 0.95rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+/* ── Tier Progress ── */
+.tier-progress {
+  margin-bottom: 1.5rem;
+}
+
+.progress-bar {
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 0.4rem;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.7s ease;
+}
+
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+/* ── Stats Row ── */
+.stats-row {
+  display: flex;
+  align-items: stretch;
+  background: #f9fafb;
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+  gap: 0;
+}
+
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+
+  .stat-val {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #1E3A5F;
+  }
+
+  .stat-lbl {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    text-align: center;
+  }
+}
+
+.divider {
+  width: 1px;
+  background: #E5E7EB;
+  margin: 0 0.5rem;
+}
+
+/* ── Toggle History Button ── */
+.toggle-history {
+  width: 100%;
+  padding: 0.65rem;
+  background: #f3f4f6;
+  border: 1.5px solid #E5E7EB;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 1rem;
+
+  &:hover {
+    background: #e5e7eb;
+    border-color: #d1d5db;
+  }
+}
+
+/* ── Transaction History ── */
+.transaction-history {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 2px;
+  }
+}
+
+.transaction {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: #f9fafb;
+  border-radius: 8px;
+  transition: background 0.15s;
+
+  &:hover { background: #f3f4f6; }
+
+  .t-icon {
+    font-size: 1.15rem;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .t-details {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .t-desc {
+    font-size: 0.82rem;
+    color: #374151;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .t-date {
+    font-size: 0.75rem;
+    color: #9ca3af;
+  }
+
+  .t-points {
+    font-size: 0.9rem;
+    font-weight: 700;
+    flex-shrink: 0;
+
+    &.positive { color: #27ae60; }
+    &.negative { color: #e74c3c; }
+  }
+}
+
+.empty {
+  text-align: center;
+  padding: 2rem 1rem;
+  font-size: 0.85rem;
+  color: #9ca3af;
+  line-height: 1.5;
+}
+
+/* ── Responsive ── */
+@media (max-width: 420px) {
+  .loyalty-widget {
+    padding: 1.25rem;
+    max-width: 100%;
+  }
+
+  .points-number { font-size: 2.5rem; }
+
+  .stats-row { padding: 0.75rem; }
+}

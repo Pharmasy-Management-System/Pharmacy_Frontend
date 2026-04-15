@@ -1,0 +1,386 @@
+.prescriptions-page {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ── Page Header ── */
+.page-header {
+  margin-bottom: 2rem;
+
+  h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1E3A5F;
+    margin-bottom: 0.25rem;
+  }
+
+  p {
+    color: #6b7280;
+    font-size: 0.95rem;
+  }
+}
+
+/* ── Filter Tabs ── */
+.filter-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.filter-tab {
+  padding: 0.55rem 1.25rem;
+  border-radius: 999px;
+  border: 1.5px solid #E5E7EB;
+  background: #fff;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover {
+    border-color: #2980B9;
+    color: #2980B9;
+  }
+
+  &.active {
+    background: #1E3A5F;
+    border-color: #1E3A5F;
+    color: #fff;
+  }
+}
+
+/* ── Loading ── */
+.loading {
+  text-align: center;
+  padding: 4rem;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+/* ── Prescriptions Grid ── */
+.prescriptions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+
+/* ── Prescription Card ── */
+.prescription-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #E5E7EB;
+    background: #f9fafb;
+
+    .date {
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+  }
+
+  .card-body {
+    padding: 1.25rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .card-actions {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid #E5E7EB;
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+
+/* ── Info Row ── */
+.info-row {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+
+  .label {
+    font-weight: 600;
+    color: #374151;
+    min-width: 70px;
+    flex-shrink: 0;
+  }
+
+  .value {
+    color: #6b7280;
+    word-break: break-word;
+
+    &.filename {
+      font-family: monospace;
+      font-size: 0.8rem;
+      background: #f3f4f6;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      color: #374151;
+    }
+
+    &.notes {
+      font-style: italic;
+      color: #9ca3af;
+    }
+  }
+}
+
+/* ── Badges ── */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+
+  &.badge-warning   { background: #fef3c7; color: #92400e; }
+  &.badge-success   { background: #d1fae5; color: #065f46; }
+  &.badge-danger    { background: #fee2e2; color: #991b1b; }
+  &.badge-secondary { background: #f3f4f6; color: #6b7280; }
+}
+
+/* ── Empty State ── */
+.empty-state {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 5rem 2rem;
+  color: #9ca3af;
+
+  .icon { font-size: 3rem; }
+
+  p {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+}
+
+/* ── Buttons ── */
+.btn {
+  padding: 0.6rem 1.25rem;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+
+  &.btn-info {
+    background: #3498db;
+    color: #fff;
+    &:hover { background: #2980b9; }
+  }
+
+  &.btn-success {
+    background: #27ae60;
+    color: #fff;
+    &:hover { background: #219a52; }
+  }
+
+  &.btn-danger {
+    background: #e74c3c;
+    color: #fff;
+    &:hover { background: #c0392b; }
+  }
+
+  &.btn-secondary {
+    background: #f3f4f6;
+    color: #374151;
+    &:hover { background: #e5e7eb; }
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+/* ── Modal ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 12px;
+  max-width: 580px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #E5E7EB;
+
+  h3 {
+    color: #1E3A5F;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  color: #6b7280;
+  line-height: 1;
+  padding: 0.25rem;
+  border-radius: 4px;
+  transition: background 0.2s;
+
+  &:hover { background: #f3f4f6; }
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.modal-footer {
+  padding: 1rem 1.5rem;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  border-top: 1px solid #E5E7EB;
+}
+
+/* ── Detail Grid (inside modal) ── */
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+
+  label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  span {
+    font-size: 0.95rem;
+    color: #374151;
+  }
+}
+
+/* ── Notes Section ── */
+.notes-section {
+  label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #374151;
+    margin-bottom: 0.5rem;
+  }
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  border: 1.5px solid #E5E7EB;
+  border-radius: 7px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  resize: vertical;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+
+  &:focus {
+    outline: none;
+    border-color: #2980B9;
+    box-shadow: 0 0 0 3px rgba(41, 128, 185, 0.15);
+  }
+}
+
+/* ── Alerts (inside modal) ── */
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1.25rem;
+  border-radius: 7px;
+  margin-bottom: 1.25rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+
+  &.alert-success { background: #d1fae5; color: #065f46; }
+  &.alert-error   { background: #fee2e2; color: #991b1b; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .prescriptions-page { padding: 1.25rem; }
+
+  .prescriptions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-tabs {
+    gap: 0.35rem;
+  }
+
+  .filter-tab {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.82rem;
+  }
+
+  .modal { max-height: 95vh; }
+
+  .modal-footer {
+    flex-wrap: wrap;
+
+    .btn { flex: 1; justify-content: center; }
+  }
+}
