@@ -1,0 +1,186 @@
+$primary:   #1a73e8;
+$success:   #188038;
+$danger:    #d93025;
+$warning:   #f9ab00;
+$text:      #202124;
+$muted:     #5f6368;
+$border:    #e8eaed;
+$surface:   #f8f9fa;
+$radius:    12px;
+$shadow:    0 1px 3px rgba(0,0,0,.12), 0 2px 8px rgba(0,0,0,.06);
+
+.history-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: $text;
+  margin-bottom: 28px;
+}
+
+// ── Status Badges ─────────────────────────────────
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+
+  &.status--pending   { background: #fef7e0; color: #b06000; }
+  &.status--confirmed { background: #e8f0fe; color: #1557b0; }
+  &.status--shipped   { background: #e8f5e9; color: #1b5e20; }
+  &.status--delivered { background: #e6f4ea; color: $success; }
+  &.status--cancelled { background: #fce8e6; color: $danger;  }
+}
+
+// ── Order Cards ───────────────────────────────────
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.order-card {
+  background: #fff;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  border: 1px solid $border;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+
+  &:hover { box-shadow: 0 4px 16px rgba(0,0,0,.12); }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: $surface;
+    border-bottom: 1px solid $border;
+
+    .order-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .order-number {
+      font-weight: 700;
+      font-size: 15px;
+      color: $text;
+    }
+
+    .order-date {
+      font-size: 12px;
+      color: $muted;
+    }
+  }
+
+  &__body {
+    padding: 16px 20px;
+  }
+
+  &__actions {
+    padding: 12px 20px;
+    border-top: 1px solid $border;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+}
+
+.order-info {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  .info-label { font-size: 11px; color: $muted; text-transform: uppercase; letter-spacing: 0.06em; }
+  .info-value { font-size: 15px; font-weight: 600; color: $text; }
+}
+
+// ── Buttons ───────────────────────────────────────
+.btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+
+  &--sm { padding: 7px 14px; }
+
+  &--outline {
+    background: transparent;
+    color: $primary;
+    border: 1px solid $primary;
+    &:hover { background: rgba($primary, .06); }
+  }
+
+  &--success {
+    background: $success;
+    color: #fff;
+    &:hover { background: darken($success, 8%); }
+  }
+
+  &--danger {
+    background: transparent;
+    color: $danger;
+    border: 1px solid $danger;
+    &:hover { background: #fce8e6; }
+    &:disabled { opacity: 0.5; cursor: not-allowed; }
+  }
+
+  &--primary {
+    background: $primary;
+    color: #fff;
+    &:hover { background: darken($primary, 8%); }
+  }
+}
+
+// ── Misc ──────────────────────────────────────────
+.alert {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  &--error { background: #fce8e6; color: $danger; }
+}
+
+.loading {
+  text-align: center;
+  padding: 60px;
+  color: $muted;
+  .spinner {
+    width: 40px; height: 40px;
+    border: 3px solid $border;
+    border-top-color: $primary;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin: 0 auto 16px;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  background: $surface;
+  border-radius: $radius;
+  border: 2px dashed $border;
+  .empty-icon { font-size: 64px; margin-bottom: 16px; }
+  h3 { font-size: 22px; color: $text; margin: 0 0 8px; }
+  p  { color: $muted; margin-bottom: 24px; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }

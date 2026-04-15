@@ -1,0 +1,285 @@
+$primary:   #1a73e8;
+$success:   #188038;
+$danger:    #d93025;
+$text:      #202124;
+$muted:     #5f6368;
+$border:    #e8eaed;
+$surface:   #f8f9fa;
+$radius:    12px;
+$shadow:    0 1px 3px rgba(0,0,0,.12), 0 2px 8px rgba(0,0,0,.06);
+
+.tracking-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: $text;
+  margin-bottom: 24px;
+}
+
+// ── Search ────────────────────────────────────────
+.search-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
+
+  .search-input {
+    flex: 1;
+    padding: 14px 16px;
+    border: 1px solid $border;
+    border-radius: 10px;
+    font-size: 15px;
+    color: $text;
+    transition: border-color 0.15s;
+
+    &:focus {
+      outline: none;
+      border-color: $primary;
+      box-shadow: 0 0 0 3px rgba($primary, .15);
+    }
+  }
+}
+
+// ── Order Header ──────────────────────────────────
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: #fff;
+  border: 1px solid $border;
+  border-radius: $radius;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  box-shadow: $shadow;
+
+  .order-num     { font-size: 20px; font-weight: 700; color: $text; margin: 0 0 4px; }
+  .order-date    { font-size: 13px; color: $muted; margin: 0; }
+
+  .header-right  { text-align: right; }
+  .total-amount  { font-size: 22px; font-weight: 700; color: $text; }
+  .estimated-delivery { font-size: 13px; color: $success; font-weight: 600; margin-top: 4px; }
+}
+
+// ── Cancelled ─────────────────────────────────────
+.cancelled-banner {
+  background: #fce8e6;
+  color: $danger;
+  border: 1px solid #f5c6c2;
+  border-radius: $radius;
+  padding: 16px 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+// ── Progress Tracker ──────────────────────────────
+.progress-tracker {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: #fff;
+  border: 1px solid $border;
+  border-radius: $radius;
+  padding: 28px 32px;
+  margin-bottom: 20px;
+  box-shadow: $shadow;
+  position: relative;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+  z-index: 1;
+
+  .step-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: $surface;
+    border: 2px solid $border;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: $muted;
+    transition: all 0.3s;
+    margin-bottom: 10px;
+  }
+
+  .step-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: $muted;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: color 0.3s;
+  }
+
+  .step-connector {
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    width: 100%;
+    height: 2px;
+    background: $border;
+    z-index: -1;
+    transition: background 0.3s;
+  }
+
+  &--completed {
+    .step-circle {
+      background: $success;
+      border-color: $success;
+      color: #fff;
+    }
+    .step-label { color: $success; }
+    .step-connector { background: $success; }
+  }
+
+  &--active {
+    .step-circle {
+      background: $primary;
+      border-color: $primary;
+      color: #fff;
+      box-shadow: 0 0 0 6px rgba($primary, .15);
+    }
+    .step-label { color: $primary; }
+  }
+}
+
+// ── Timeline ──────────────────────────────────────
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: $text;
+  margin: 0 0 16px;
+}
+
+.timeline-section,
+.items-section,
+.address-section {
+  background: #fff;
+  border: 1px solid $border;
+  border-radius: $radius;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  box-shadow: $shadow;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 16px;
+  padding: 12px 0;
+  border-left: 2px solid $border;
+  margin-left: 8px;
+  padding-left: 20px;
+  position: relative;
+
+  &:last-child { border-left-color: transparent; }
+
+  .timeline-dot {
+    width: 12px;
+    height: 12px;
+    background: $primary;
+    border-radius: 50%;
+    position: absolute;
+    left: -7px;
+    top: 18px;
+  }
+
+  .timeline-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .timeline-status { font-size: 14px; font-weight: 700; color: $text; }
+  .timeline-date   { font-size: 12px; color: $muted; }
+  .timeline-note   { font-size: 13px; color: $muted; margin: 2px 0 0; }
+}
+
+// ── Items List ────────────────────────────────────
+.item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  background: $surface;
+  border-radius: 8px;
+  border: 1px solid $border;
+
+  .item-image { width: 50px; height: 50px; object-fit: contain; border-radius: 6px; }
+  .item-info  { flex: 1; }
+  .item-name  { font-size: 14px; font-weight: 600; color: $text; }
+  .item-qty   { font-size: 12px; color: $muted; margin-top: 2px; }
+  .item-total { font-size: 14px; font-weight: 700; color: $text; }
+}
+
+// ── Address ───────────────────────────────────────
+.address-text { font-size: 14px; color: $muted; line-height: 1.6; margin: 0; }
+
+// ── Misc ──────────────────────────────────────────
+.btn {
+  padding: 14px 24px;
+  border-radius: 10px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &--primary {
+    background: $primary;
+    color: #fff;
+    white-space: nowrap;
+    &:hover { background: darken($primary, 8%); }
+  }
+}
+
+.alert {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  &--error { background: #fce8e6; color: $danger; border: 1px solid #f5c6c2; }
+}
+
+.loading {
+  text-align: center;
+  padding: 60px;
+  color: $muted;
+  .spinner {
+    width: 40px; height: 40px;
+    border: 3px solid $border;
+    border-top-color: $primary;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin: 0 auto 16px;
+  }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.tracking-result { animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
