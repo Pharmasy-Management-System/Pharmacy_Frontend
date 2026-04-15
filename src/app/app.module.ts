@@ -25,7 +25,11 @@ import { ManageMedicinesComponent } from './pages/manage-medicines/manage-medici
 import { ManageOrdersComponent } from './pages/manage-orders/manage-orders.component';
 import { ManageUsersComponent } from './pages/manage-users/manage-users.component';
 import { ManageDiscountsComponent } from './pages/manage-discounts/manage-discounts.component';
-
+import { LoyaltyWidgetComponent } from './features/loyalty-widget/loyalty-widget.component';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
+import { AuthInterceptor } from './core/interceptors/auth.interceptor';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 @NgModule({
   declarations: [
     AppComponent,
@@ -50,13 +54,19 @@ import { ManageDiscountsComponent } from './pages/manage-discounts/manage-discou
     ManageMedicinesComponent,
     ManageOrdersComponent,
     ManageUsersComponent,
-    ManageDiscountsComponent
+    ManageDiscountsComponent,
+    LoyaltyWidgetComponent
   ],
   imports: [
-    BrowserModule,
+   BrowserModule,
+    BrowserAnimationsModule,
+    HttpClientModule,
+    ReactiveFormsModule,
+    FormsModule,
     AppRoutingModule
+
   ],
-  providers: [],
+  providers: [{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

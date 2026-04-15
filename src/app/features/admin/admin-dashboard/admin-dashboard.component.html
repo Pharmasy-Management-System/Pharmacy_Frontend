@@ -1,0 +1,106 @@
+<div class="admin-dashboard">
+  <!-- Header -->
+  <div class="dashboard-header">
+    <div class="header-left">
+      <h1>Admin Dashboard</h1>
+      <p>Welcome back! Here's what's happening today.</p>
+    </div>
+    <div class="header-right">
+      <button class="btn btn-primary" (click)="loadDashboard()">↻ Refresh</button>
+    </div>
+  </div>
+ 
+  <!-- Navigation Tabs -->
+  <nav class="admin-nav">
+    <a routerLink="/admin/dashboard" routerLinkActive="active">Dashboard</a>
+    <a routerLink="/admin/medicines" routerLinkActive="active">Medicines</a>
+    <a routerLink="/admin/prescriptions" routerLinkActive="active">
+      Prescriptions
+      <span class="badge" *ngIf="stats?.pendingPrescriptions">{{ stats?.pendingPrescriptions }}</span>
+    </a>
+    <a routerLink="/admin/orders" routerLinkActive="active">Orders</a>
+    <a routerLink="/admin/users" routerLinkActive="active">Users</a>
+  </nav>
+ 
+  <div class="loading-spinner" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading dashboard data...</p>
+  </div>
+ 
+  <ng-container *ngIf="!isLoading && stats">
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+      <div class="stat-card blue">
+        <div class="stat-icon">📦</div>
+        <div class="stat-content">
+          <span class="stat-label">Total Orders</span>
+          <span class="stat-value">{{ stats.totalOrders | number }}</span>
+        </div>
+      </div>
+      <div class="stat-card orange">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-content">
+          <span class="stat-label">Pending Prescriptions</span>
+          <span class="stat-value">{{ stats.pendingPrescriptions }}</span>
+        </div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-icon">💊</div>
+        <div class="stat-content">
+          <span class="stat-label">Active Medicines</span>
+          <span class="stat-value">{{ stats.totalMedicines }}</span>
+        </div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-icon">💰</div>
+        <div class="stat-content">
+          <span class="stat-label">Total Revenue</span>
+          <span class="stat-value">{{ stats.totalRevenue | currency }}</span>
+        </div>
+      </div>
+      <div class="stat-card teal">
+        <div class="stat-icon">👥</div>
+        <div class="stat-content">
+          <span class="stat-label">Total Customers</span>
+          <span class="stat-value">{{ stats.totalUsers }}</span>
+        </div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-icon">⚠️</div>
+        <div class="stat-content">
+          <span class="stat-label">Low Stock Alerts</span>
+          <span class="stat-value">{{ stats.lowStockMedicines }}</span>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- Recent Orders Table -->
+    <div class="card">
+      <div class="card-header">
+        <h2>Recent Orders</h2>
+        <a routerLink="/admin/orders" class="view-all">View all orders →</a>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of stats.recentOrders">
+            <td>#{{ order.orderId }}</td>
+            <td>{{ order.userName }}</td>
+            <td>{{ order.amount | currency }}</td>
+            <td><span class="badge" [ngClass]="getStatusClass(order.status)">{{ order.status }}</span></td>
+            <td>{{ order.createdAt | date:'MMM d, y' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </ng-container>
+</div>
+ 
