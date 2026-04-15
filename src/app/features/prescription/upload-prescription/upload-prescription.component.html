@@ -1,0 +1,76 @@
+<div class="upload-container">
+  <div class="page-header">
+    <h1>Upload Prescription</h1>
+    <p>Upload your prescription for medicines that require one. Accepted: JPG, PNG, PDF (max 10MB)</p>
+  </div>
+ 
+  <div class="alert alert-success" *ngIf="successMessage">
+    <span class="icon">✓</span> {{ successMessage }}
+  </div>
+  <div class="alert alert-error" *ngIf="errorMessage">
+    <span class="icon">✕</span> {{ errorMessage }}
+  </div>
+ 
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <!-- File Drop Zone -->
+    <div class="drop-zone" [class.drag-over]="dragOver" [class.has-file]="selectedFile"
+         (dragover)="onDragOver($event)" (dragleave)="onDragLeave()" (drop)="onDrop($event)">
+ 
+      <ng-container *ngIf="!selectedFile">
+        <div class="drop-icon">📋</div>
+        <p class="drop-title">Drag & drop your prescription here</p>
+        <p class="drop-subtitle">or</p>
+        <label class="btn btn-outline" for="fileInput">Browse Files</label>
+        <input id="fileInput" type="file" hidden accept=".jpg,.jpeg,.png,.pdf"
+               (change)="onFileSelected($event)">
+      </ng-container>
+ 
+      <ng-container *ngIf="selectedFile">
+        <div class="file-preview">
+          <img *ngIf="filePreview && filePreview !== 'pdf'" [src]="filePreview" alt="Preview">
+          <div *ngIf="filePreview === 'pdf'" class="pdf-icon">📄</div>
+        </div>
+        <div class="file-info">
+          <strong>{{ selectedFile.name }}</strong>
+          <span>{{ fileSizeDisplay }}</span>
+        </div>
+        <button type="button" class="btn-remove" (click)="removeFile()">Remove</button>
+      </ng-container>
+    </div>
+ 
+    <!-- Optional Details -->
+    <div class="form-section">
+      <h3>Prescription Details (Optional)</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="doctorName">Doctor's Name</label>
+          <input id="doctorName" type="text" formControlName="doctorName"
+                 placeholder="Dr. Smith" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="patientName">Patient's Name</label>
+          <input id="patientName" type="text" formControlName="patientName"
+                 placeholder="John Doe" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="issuedDate">Issued Date</label>
+          <input id="issuedDate" type="date" formControlName="issuedDate" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="expiryDate">Expiry Date</label>
+          <input id="expiryDate" type="date" formControlName="expiryDate" class="form-control">
+        </div>
+      </div>
+    </div>
+ 
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" routerLink="/prescriptions/my">
+        Cancel
+      </button>
+      <button type="submit" class="btn btn-primary" [disabled]="isLoading || !selectedFile">
+        <span *ngIf="!isLoading">Upload Prescription</span>
+        <span *ngIf="isLoading" class="spinner">Uploading...</span>
+      </button>
+    </div>
+  </form>
+</div>

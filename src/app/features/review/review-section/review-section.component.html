@@ -1,0 +1,104 @@
+<div class="review-section">
+  <h2 class="section-title">Customer Reviews — {{ medicineName }}</h2>
+ 
+  <!-- Rating Summary -->
+  <div class="rating-summary" *ngIf="reviewSummary && reviewSummary.totalReviews > 0">
+    <div class="overall-rating">
+      <span class="big-rating">{{ reviewSummary.averageRating | number:'1.1-1' }}</span>
+      <div class="stars">
+        <span *ngFor="let s of getStars(reviewSummary.averageRating)"
+              class="star" [ngClass]="'star-' + s">★</span>
+      </div>
+      <span class="review-count">{{ reviewSummary.totalReviews }} reviews</span>
+    </div>
+    <div class="rating-bars">
+      <div class="rating-bar-row" *ngFor="let n of [5,4,3,2,1]">
+        <span class="star-label">{{ n }} ★</span>
+        <div class="bar-container">
+          <div class="bar-fill" [style.width.%]="getRatingPercent(n)"></div>
+        </div>
+        <span class="count">{{ reviewSummary.ratingDistribution[n] || 0 }}</span>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="no-reviews" *ngIf="reviewSummary && reviewSummary.totalReviews === 0">
+    <p>No reviews yet. Be the first to review this medicine!</p>
+  </div>
+ 
+  <!-- Write Review Form -->
+  <div class="write-review" *ngIf="isLoggedIn">
+    <h3>Write a Review</h3>
+ 
+    <div class="alert alert-success" *ngIf="successMessage">✓ {{ successMessage }}</div>
+    <div class="alert alert-error" *ngIf="errorMessage">✕ {{ errorMessage }}</div>
+ 
+    <form [formGroup]="reviewForm" (ngSubmit)="submitReview()">
+      <!-- Star Rating Picker -->
+      <div class="star-picker">
+        <label>Your Rating *</label>
+        <div class="stars-input">
+          <span *ngFor="let n of [1,2,3,4,5]"
+                class="star-input"
+                [class.active]="n <= (hoverRating || selectedRating)"
+                (mouseenter)="hoverRating = n"
+                (mouseleave)="hoverRating = 0"
+                (click)="setRating(n)">★</span>
+          <span class="rating-label" *ngIf="selectedRating > 0">{{ ratingLabel(selectedRating) }}</span>
+        </div>
+      </div>
+ 
+      <div class="form-group">
+        <label>Review Title</label>
+        <input type="text" formControlName="title" placeholder="Summarize your experience"
+               class="form-control">
+      </div>
+ 
+      <div class="form-group">
+        <label>Your Review</label>
+        <textarea formControlName="comment" rows="5"
+                  placeholder="Describe your experience with this medicine..."
+                  class="form-control"></textarea>
+        <small>{{ (reviewForm.get('comment')?.value?.length || 0) }}/2000 characters</small>
+      </div>
+ 
+      <button type="submit" class="btn btn-primary" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Submitting...' : 'Submit Review' }}
+      </button>
+    </form>
+  </div>
+ 
+  <div class="login-prompt" *ngIf="!isLoggedIn">
+    <p>Please <a routerLink="/login">log in</a> to write a review.</p>
+  </div>
+ 
+  <!-- Reviews List -->
+  <div class="reviews-list">
+    <h3>All Reviews</h3>
+    <div class="review-card" *ngFor="let review of reviewSummary?.recentReviews">
+      <div class="review-header">
+        <div class="reviewer-info">
+          <span class="avatar">{{ review.userName?.charAt(0) }}</span>
+          <div>
+            <strong>{{ review.userName }}</strong>
+            <div class="review-stars">
+              <span *ngFor="let n of [1,2,3,4,5]" class="star"
+                    [class.filled]="n <= review.rating">★</span>
+            </div>
+          </div>
+        </div>
+        <span class="review-date">{{ review.createdAt | date:'MMM d, y' }}</span>
+      </div>
+      <div class="review-body">
+        <h4 *ngIf="review.title">{{ review.title }}</h4>
+        <p>{{ review.comment }}</p>
+        <span class="verified" *ngIf="review.isVerifiedPurchase">✓ Verified Purchase</span>
+      </div>
+      <div class="review-footer">
+        <button class="helpful-btn" (click)="markHelpful(review.id)">
+          👍 Helpful ({{ review.helpfulCount }})
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

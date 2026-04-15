@@ -1,0 +1,72 @@
+<div class="loyalty-widget">
+  <div class="widget-loading" *ngIf="isLoading">
+    <div class="spinner-sm"></div>
+  </div>
+ 
+  <ng-container *ngIf="!isLoading && summary">
+    <div class="tier-badge" [style.background]="tierColor">
+      <span class="tier-icon">
+        <ng-container [ngSwitch]="summary.tier">
+          <span *ngSwitchCase="'Bronze'">🥉</span>
+          <span *ngSwitchCase="'Silver'">🥈</span>
+          <span *ngSwitchCase="'Gold'">🥇</span>
+          <span *ngSwitchCase="'Platinum'">💎</span>
+        </ng-container>
+      </span>
+      <span class="tier-name">{{ summary.tier }} Member</span>
+    </div>
+ 
+    <div class="points-display">
+      <div class="balance">
+        <span class="points-number">{{ summary.currentBalance | number }}</span>
+        <span class="points-label">Available Points</span>
+      </div>
+      <div class="points-value">
+        ≈ {{ summary.currentBalance * 0.01 | currency }} value
+      </div>
+    </div>
+ 
+    <div class="tier-progress">
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="tierProgress"
+             [style.background]="tierColor"></div>
+      </div>
+      <div class="progress-labels">
+        <span>{{ summary.tier }}</span>
+        <span *ngIf="summary.tier !== 'Platinum'">Next tier</span>
+      </div>
+    </div>
+ 
+    <div class="stats-row">
+      <div class="stat">
+        <span class="stat-val">{{ summary.totalEarned | number }}</span>
+        <span class="stat-lbl">Total Earned</span>
+      </div>
+      <div class="divider"></div>
+      <div class="stat">
+        <span class="stat-val">{{ summary.totalRedeemed | number }}</span>
+        <span class="stat-lbl">Total Redeemed</span>
+      </div>
+    </div>
+ 
+    <button class="toggle-history" (click)="showHistory = !showHistory">
+      {{ showHistory ? 'Hide' : 'Show' }} Transaction History
+    </button>
+ 
+    <div class="transaction-history" *ngIf="showHistory">
+      <div class="transaction" *ngFor="let t of summary.recentTransactions">
+        <span class="t-icon">{{ getTransactionIcon(t.transactionType) }}</span>
+        <div class="t-details">
+          <span class="t-desc">{{ t.description }}</span>
+          <span class="t-date">{{ t.createdAt | date:'MMM d' }}</span>
+        </div>
+        <span class="t-points" [class.positive]="t.points > 0" [class.negative]="t.points < 0">
+          {{ t.points > 0 ? '+' : '' }}{{ t.points }}
+        </span>
+      </div>
+      <div class="empty" *ngIf="summary.recentTransactions.length === 0">
+        No transactions yet. Start shopping to earn points!
+      </div>
+    </div>
+  </ng-container>
+</div>

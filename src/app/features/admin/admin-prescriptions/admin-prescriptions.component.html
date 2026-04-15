@@ -1,0 +1,121 @@
+<div class="prescriptions-page">
+  <div class="page-header">
+    <h2>Prescription Management</h2>
+    <p>Review and approve patient prescriptions</p>
+  </div>
+ 
+  <!-- Filter Tabs -->
+  <div class="filter-tabs">
+    <button *ngFor="let s of ['Pending','Approved','Rejected','Expired']"
+            class="filter-tab"
+            [class.active]="selectedStatus === s"
+            (click)="onFilterChange(s)">
+      {{ s }}
+    </button>
+    <button class="filter-tab" [class.active]="selectedStatus === ''"
+            (click)="onFilterChange('')">All</button>
+  </div>
+ 
+  <div class="loading" *ngIf="isLoading">Loading prescriptions...</div>
+ 
+  <!-- Prescriptions Grid -->
+  <div class="prescriptions-grid" *ngIf="!isLoading">
+    <div class="prescription-card" *ngFor="let p of filteredPrescriptions">
+      <div class="card-header">
+        <span class="badge" [ngClass]="getStatusBadge(p.status)">{{ p.status }}</span>
+        <span class="date">{{ p.uploadedAt | date:'MMM d, y' }}</span>
+      </div>
+      <div class="card-body">
+        <div class="info-row">
+          <span class="label">Customer:</span>
+          <span class="value">{{ p.userName }}</span>
+        </div>
+        <div class="info-row" *ngIf="p.doctorName">
+          <span class="label">Doctor:</span>
+          <span class="value">{{ p.doctorName }}</span>
+        </div>
+        <div class="info-row" *ngIf="p.patientName">
+          <span class="label">Patient:</span>
+          <span class="value">{{ p.patientName }}</span>
+        </div>
+        <div class="info-row" *ngIf="p.expiryDate">
+          <span class="label">Expires:</span>
+          <span class="value">{{ p.expiryDate }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">File:</span>
+          <span class="value filename">{{ p.originalFilename }}</span>
+        </div>
+        <div class="info-row" *ngIf="p.adminNotes">
+          <span class="label">Notes:</span>
+          <span class="value notes">{{ p.adminNotes }}</span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-info" (click)="openReview(p)">Review</button>
+      </div>
+    </div>
+ 
+    <div class="empty-state" *ngIf="filteredPrescriptions.length === 0">
+      <span class="icon">📋</span>
+      <p>No {{ selectedStatus.toLowerCase() }} prescriptions found.</p>
+    </div>
+  </div>
+ 
+  <!-- Review Modal -->
+  <div class="modal-overlay" *ngIf="selectedPrescription" (click)="closeModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Review Prescription #{{ selectedPrescription.id }}</h3>
+        <button class="close-btn" (click)="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div *ngIf="actionStatus === 'success'" class="alert alert-success">
+          ✓ Prescription approved successfully!
+        </div>
+        <div *ngIf="actionStatus === 'rejected'" class="alert alert-error">
+          Prescription rejected.
+        </div>
+ 
+        <div class="detail-grid">
+          <div class="detail-item">
+            <label>Customer</label>
+            <span>{{ selectedPrescription.userName }}</span>
+          </div>
+          <div class="detail-item">
+            <label>Status</label>
+            <span class="badge" [ngClass]="getStatusBadge(selectedPrescription.status)">
+              {{ selectedPrescription.status }}
+            </span>
+          </div>
+          <div class="detail-item" *ngIf="selectedPrescription.doctorName">
+            <label>Doctor</label>
+            <span>{{ selectedPrescription.doctorName }}</span>
+          </div>
+          <div class="detail-item">
+            <label>Uploaded</label>
+            <span>{{ selectedPrescription.uploadedAt | date:'medium' }}</span>
+          </div>
+        </div>
+ 
+        <div class="notes-section">
+          <label for="adminNotes">Admin Notes</label>
+          <textarea id="adminNotes" [(ngModel)]="adminNotes" rows="4"
+                    placeholder="Add notes about this prescription decision..."
+                    class="form-control"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+        <button class="btn btn-danger" [disabled]="isProcessing"
+                (click)="reviewPrescription('rejected')">
+          {{ isProcessing ? 'Processing...' : 'Reject' }}
+        </button>
+        <button class="btn btn-success" [disabled]="isProcessing"
+                (click)="reviewPrescription('approved')">
+          {{ isProcessing ? 'Processing...' : 'Approve' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
